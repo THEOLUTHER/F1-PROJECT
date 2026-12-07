@@ -1,44 +1,54 @@
-class servermystery:
+
+import streamlit as st
+
+class ServerMystery:
     def __init__(self):
-        self.suspects = ["Alex", "Sam", "Theo"]
-        self.answer = "Theo"
+        self.__suspects = ["Alex", "Sam", "Theo"]
+        self.__answer = "Theo"
+
+    @property
+    def suspects(self):
+        return self.__suspects
 
     def introduction(self):
-        print("Welcome to the last login")
-        print("Someone accessed the university server")
-        print("Find the person responsible")
+        st.title("The Last Login")
+        st.write("Someone accessed the university server.")
+        st.write("Find the person responsible")
 
     def investigate(self):
-        print("Digital evidence")
-        print("1. Server login happened at 00:14.")
-        print("2. Alex´s access card was used at 23:00.")
-        print("3. Theo´s laptop was connected at 00:14.")
-        print("4. Sam left the building at 22:30.")
+        st.subheader("Digital Evidence")
+        st.write("1. Server login happened at 00:14.")
+        st.write("2. Alex's access card was used at 23:00.")
+        st.write("3. Theo's laptop was connected at 00:14.")
+        st.write("4. Sam left the building at 22:30.")
 
-    def choose_suspect(self):
-        print("Suspects:", self.suspects)
-
-        guess = input("Who accessed the server?")
-
-        if guess == self.answer:
-            print("Case closed")
-            print("You fopund the suspect")
-        else:
-            print("Incorrect")
-            print("Suspect was Theo")
+    def check_suspect(self, guess):
+        return guess.lower() == self.__answer.lower()
 
     def play(self):
         self.introduction()
-        choice = input("Investigate? (yes/no):")
 
-        if choice == "yes":
+        if st.button("Investigate"):
+            st.session_state.investigating = True
+
+        if st.session_state.get("investigating", False):
             self.investigate()
-            self.choose_suspect()
-        else:
-            print("Investigation cancelled.")
+
+            guess = st.selectbox(
+                "Who accessed the server?",
+                self.suspects
+            )
+
+            if st.button("Submit Answer"):
+                if self.check_suspect(guess):
+                    st.success("Case closed You found the suspect.")
+                else:
+                    st.error("Incorrect Try again.")
 
 
-game = servermystery()
+if "game" not in st.session_state:
+    st.session_state.game = ServerMystery()
+    st.session_state.investigating = False
+
+game = st.session_state.game
 game.play()
-
-
