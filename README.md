@@ -221,3 +221,7 @@ The project was analysed using Pylint.
 - **Pylint score:** 8.86/10
 - **Testing framework:** Pytest
 - **Total tests passed:** 36
+
+### Pylint Score
+
+![Pylint Score](docs/pylint_score.png)
