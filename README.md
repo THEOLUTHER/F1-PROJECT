@@ -213,3 +213,11 @@ python -m pytest -v
 **Theophilus Shampongo**
 
 F1 Management System – Python Project.
+
+## Code Quality
+
+The project was analysed using Pylint.
+
+- **Pylint score:** 8.86/10
+- **Testing framework:** Pytest
+- **Total tests passed:** 36
